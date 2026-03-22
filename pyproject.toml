@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "order-court-judge"
+version = "0.1.0"
+description = "用法律推理框架审判每个用药决策"
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=0.18.0",
+    "pandas>=2.0.0",
+    "rich>=13.0.0",
+    "networkx>=3.0.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.0.0",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+"tests/*" = ["B011", "E402"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = false
+warn_unused_configs = true
+ignore_missing_imports = true
+strict = false
+disable_error_code = ["assignment", "call-arg", "union-attr", "no-any-return", "var-annotated", "attr-defined", "arg-type"]
